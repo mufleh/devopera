@@ -30,35 +30,41 @@ function init() {
     }
 }
 
-// Calculate position for each circle in a zigzag path
+// Calculate position for each circle in an arc pattern
 function calculatePosition(index, total) {
     const containerWidth = pathContainer.offsetWidth;
     const containerHeight = pathContainer.offsetHeight;
     const padding = 80;
     
-    // Increased vertical spacing between circles
-    const verticalSpacing = 150; // More spacing between circles
+    // Vertical spacing between circles
+    const verticalSpacing = 140;
     const y = padding + (index * verticalSpacing);
     
     // Calculate center position
     const centerX = containerWidth / 2;
     
-    // Zigzag pattern: 3 left, 1 center, 3 right, 1 center, repeat
+    // Arc pattern: 1 center, 3 left arc, 1 center, 3 right arc, repeat
     const patternPosition = index % 8; // Pattern repeats every 8 circles
     
     let x;
-    if (patternPosition >= 0 && patternPosition <= 2) {
-        // First 3 circles go left
-        x = padding + 60;
-    } else if (patternPosition === 3) {
-        // 4th circle is centered
+    const arcRadius = 120; // Radius for the arc
+    
+    if (patternPosition === 0) {
+        // First circle is centered
         x = centerX;
-    } else if (patternPosition >= 4 && patternPosition <= 6) {
-        // Next 3 circles go right
-        x = containerWidth - padding - 60;
-    } else {
-        // 8th circle is centered
+    } else if (patternPosition >= 1 && patternPosition <= 3) {
+        // Next 3 circles form a left arc
+        const arcIndex = patternPosition - 1; // 0, 1, 2
+        const angle = Math.PI / 6 + (arcIndex * Math.PI / 6); // 30°, 60°, 90°
+        x = centerX - Math.sin(angle) * arcRadius;
+    } else if (patternPosition === 4) {
+        // 5th circle is centered
         x = centerX;
+    } else if (patternPosition >= 5 && patternPosition <= 7) {
+        // Next 3 circles form a right arc
+        const arcIndex = patternPosition - 5; // 0, 1, 2
+        const angle = Math.PI / 6 + (arcIndex * Math.PI / 6); // 30°, 60°, 90°
+        x = centerX + Math.sin(angle) * arcRadius;
     }
     
     return { x, y };
