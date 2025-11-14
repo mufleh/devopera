@@ -30,20 +30,36 @@ function init() {
     }
 }
 
-// Calculate position for each circle in a curved path
+// Calculate position for each circle in a zigzag path
 function calculatePosition(index, total) {
     const containerWidth = pathContainer.offsetWidth;
     const containerHeight = pathContainer.offsetHeight;
     const padding = 80;
     
-    // Create a serpentine/wave pattern
-    const verticalSpacing = (containerHeight - padding * 2) / (total - 1 || 1);
+    // Increased vertical spacing between circles
+    const verticalSpacing = 150; // More spacing between circles
     const y = padding + (index * verticalSpacing);
     
-    // Alternate between left and right with smooth curve
-    const amplitude = (containerWidth - padding * 2) / 2;
-    const frequency = Math.PI / (total - 1 || 1);
-    const x = padding + amplitude + Math.sin(index * frequency) * amplitude;
+    // Calculate center position
+    const centerX = containerWidth / 2;
+    
+    // Zigzag pattern: 3 left, 1 center, 3 right, 1 center, repeat
+    const patternPosition = index % 8; // Pattern repeats every 8 circles
+    
+    let x;
+    if (patternPosition >= 0 && patternPosition <= 2) {
+        // First 3 circles go left
+        x = padding + 60;
+    } else if (patternPosition === 3) {
+        // 4th circle is centered
+        x = centerX;
+    } else if (patternPosition >= 4 && patternPosition <= 6) {
+        // Next 3 circles go right
+        x = containerWidth - padding - 60;
+    } else {
+        // 8th circle is centered
+        x = centerX;
+    }
     
     return { x, y };
 }
@@ -101,8 +117,8 @@ function updatePositions() {
 function updateContainerHeight() {
     if (circles.length > 0) {
         const lastPos = calculatePosition(circles.length - 1, circles.length);
-        const minHeight = lastPos.y + 100;
-        pathContainer.style.minHeight = `${Math.max(600, minHeight)}px`;
+        const minHeight = lastPos.y + 150; // Increased bottom padding
+        pathContainer.style.minHeight = `${Math.max(800, minHeight)}px`;
     }
 }
 
