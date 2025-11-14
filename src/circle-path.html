@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Circle Path</title>
+    <link rel="stylesheet" href="circle-path.css">
+</head>
+<body>
+    <div class="container">
+        <div class="controls">
+            <button id="addCircle" class="btn btn-add">Add Circle</button>
+            <button id="removeCircle" class="btn btn-remove">Remove Last Circle</button>
+            <button id="resetCircles" class="btn btn-reset">Reset</button>
+        </div>
+        
+        <div class="path-container" id="pathContainer">
+            <svg class="path-svg" id="pathSvg">
+                <path id="curvePath" fill="none" stroke="rgba(255, 255, 255, 0.2)" stroke-width="3" stroke-dasharray="5,5"/>
+            </svg>
+            <div class="circles-wrapper" id="circlesWrapper"></div>
+        </div>
+    </div>
+
+    <script src="circle-path.js"></script>
+</body>
+</html>
