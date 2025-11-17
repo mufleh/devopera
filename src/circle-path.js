@@ -42,29 +42,54 @@ function calculatePosition(index, total) {
     
     // Calculate center position
     const centerX = containerWidth / 2;
-    
-    // Arc pattern: 1 center, 3 left arc, 1 center, 3 right arc, repeat
-    const patternPosition = index % 8; // Pattern repeats every 8 circles
-    
-    let x;
     const arcRadius = 120; // Radius for the arc
     
-    if (patternPosition === 0) {
-        // First circle is centered
-        x = centerX;
-    } else if (patternPosition >= 1 && patternPosition <= 3) {
-        // Next 3 circles form a left arc
-        const arcIndex = patternPosition - 1; // 0, 1, 2
+    // Special case: if only 1 circle, center it
+    if (total === 1) {
+        return { x: centerX, y };
+    }
+    
+    // First circle is always centered
+    if (index === 0) {
+        return { x: centerX, y };
+    }
+    
+    // Last circle is always centered
+    if (index === total - 1) {
+        return { x: centerX, y };
+    }
+    
+    // For middle circles, calculate the pattern
+    // Pattern: 3 left arc, 1 center, 3 right arc, repeat
+    // Adjust the pattern so it ends at center
+    const middleCount = total - 2; // Exclude first and last
+    const patternLength = 8; // 3 left + 1 center + 3 right + 1 center
+    
+    // Calculate which position in the pattern this circle should be
+    // We need to figure out how to distribute middle circles
+    const adjustedIndex = index - 1; // Adjust for the first centered circle
+    
+    // Determine the pattern position
+    const patternPosition = adjustedIndex % patternLength;
+    
+    let x;
+    
+    if (patternPosition >= 0 && patternPosition <= 2) {
+        // First 3 circles form a left arc
+        const arcIndex = patternPosition; // 0, 1, 2
         const angle = Math.PI / 6 + (arcIndex * Math.PI / 6); // 30°, 60°, 90°
         x = centerX - Math.sin(angle) * arcRadius;
-    } else if (patternPosition === 4) {
-        // 5th circle is centered
+    } else if (patternPosition === 3) {
+        // 4th circle is centered
         x = centerX;
-    } else if (patternPosition >= 5 && patternPosition <= 7) {
+    } else if (patternPosition >= 4 && patternPosition <= 6) {
         // Next 3 circles form a right arc
-        const arcIndex = patternPosition - 5; // 0, 1, 2
+        const arcIndex = patternPosition - 4; // 0, 1, 2
         const angle = Math.PI / 6 + (arcIndex * Math.PI / 6); // 30°, 60°, 90°
         x = centerX + Math.sin(angle) * arcRadius;
+    } else if (patternPosition === 7) {
+        // 8th circle is centered
+        x = centerX;
     }
     
     return { x, y };
