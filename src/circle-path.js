@@ -36,13 +36,15 @@ function calculatePosition(index, total) {
     const containerHeight = pathContainer.offsetHeight;
     const padding = 80;
     
-    // Vertical spacing between circles
+    // Equal vertical spacing between circles
     const verticalSpacing = 140;
     const y = padding + (index * verticalSpacing);
     
     // Calculate center position
     const centerX = containerWidth / 2;
-    const arcRadius = 120; // Radius for the arc
+    
+    // Equal horizontal spacing for left and right positions
+    const horizontalSpacing = 80; // Equal spacing between positions
     
     // Special case: if only 1 circle, center it
     if (total === 1) {
@@ -60,33 +62,31 @@ function calculatePosition(index, total) {
     }
     
     // For middle circles, calculate the pattern
-    // Pattern: 3 left arc, 1 center, 3 right arc, repeat
-    // Adjust the pattern so it ends at center
-    const middleCount = total - 2; // Exclude first and last
-    const patternLength = 8; // 3 left + 1 center + 3 right + 1 center
-    
-    // Calculate which position in the pattern this circle should be
-    // We need to figure out how to distribute middle circles
+    // Pattern: 3 left, 1 center, 3 right, 1 center, repeat
     const adjustedIndex = index - 1; // Adjust for the first centered circle
-    
-    // Determine the pattern position
+    const patternLength = 8; // 3 left + 1 center + 3 right + 1 center
     const patternPosition = adjustedIndex % patternLength;
     
     let x;
     
     if (patternPosition >= 0 && patternPosition <= 2) {
-        // First 3 circles form a left arc
-        const arcIndex = patternPosition; // 0, 1, 2
-        const angle = Math.PI / 6 + (arcIndex * Math.PI / 6); // 30°, 60°, 90°
-        x = centerX - Math.sin(angle) * arcRadius;
+        // First 3 circles go to the left with equal spacing
+        // Position 0: -horizontalSpacing (closest to center)
+        // Position 1: -horizontalSpacing * 2
+        // Position 2: -horizontalSpacing * 3 (farthest from center)
+        const leftOffset = (patternPosition + 1) * horizontalSpacing;
+        x = centerX - leftOffset;
     } else if (patternPosition === 3) {
         // 4th circle is centered
         x = centerX;
     } else if (patternPosition >= 4 && patternPosition <= 6) {
-        // Next 3 circles form a right arc
-        const arcIndex = patternPosition - 4; // 0, 1, 2
-        const angle = Math.PI / 6 + (arcIndex * Math.PI / 6); // 30°, 60°, 90°
-        x = centerX + Math.sin(angle) * arcRadius;
+        // Next 3 circles go to the right with equal spacing
+        // Position 4: +horizontalSpacing (closest to center)
+        // Position 5: +horizontalSpacing * 2
+        // Position 6: +horizontalSpacing * 3 (farthest from center)
+        const rightIndex = patternPosition - 4; // 0, 1, 2
+        const rightOffset = (rightIndex + 1) * horizontalSpacing;
+        x = centerX + rightOffset;
     } else if (patternPosition === 7) {
         // 8th circle is centered
         x = centerX;
